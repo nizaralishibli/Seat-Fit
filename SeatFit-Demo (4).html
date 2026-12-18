@@ -1,0 +1,719 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeatFit Demo</title><style>:root {
+  --latar: #f4f6f9;
+  --kartu: #ffffff;
+  --teks: #1f2937;
+  --redup: #6b7280;
+  --garis: #e2e6ec;
+  --utama: #1d5fd1;
+  --utama-gelap: #174ba6;
+  --bahaya: #c53030;
+  --hijau: #2e9e5b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+  line-height: 1.5;
+}
+
+a { color: var(--utama); }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: #fff; border-bottom: 1px solid var(--garis);
+}
+.merek { font-weight: 800; font-size: 1.3rem; text-decoration: none; color: var(--teks); }
+.merek span { color: var(--utama); }
+.bar nav a { margin-left: 18px; text-decoration: none; font-weight: 600; }
+
+.isi { max-width: 1080px; margin: 0 auto; padding: 24px; }
+.kaki { text-align: center; color: var(--redup); font-size: .85rem; padding: 24px; }
+
+h1 { margin-top: 0; }
+.meta, .kosong, small { color: var(--redup); }
+
+.judul-baris { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.hero { background: linear-gradient(135deg, #1d5fd1, #3b82f6); color: #fff; padding: 32px; border-radius: 14px; margin-bottom: 24px; }
+.hero h1 { margin-bottom: 8px; }
+.hero .tombol.sekunder { background: rgba(255,255,255,.15); color: #fff; border-color: rgba(255,255,255,.5); }
+
+.tombol {
+  display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--utama);
+  background: var(--utama); color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; font-size: .95rem;
+}
+.tombol:hover { background: var(--utama-gelap); }
+.tombol.sekunder { background: #fff; color: var(--utama); }
+.aksi { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+button.link { background: none; border: none; padding: 0; color: var(--utama); cursor: pointer; font: inherit; }
+button.link.bahaya { color: var(--bahaya); }
+
+.kartu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kartu { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 18px; }
+.kartu .angka { font-size: 2rem; font-weight: 800; color: var(--utama); }
+
+table { width: 100%; border-collapse: collapse; background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--garis); }
+th { background: #f0f3f8; font-size: .85rem; }
+tr:last-child td { border-bottom: none; }
+.aksi-sel { display: flex; gap: 12px; align-items: center; }
+.aksi-sel form { margin: 0; }
+
+.form { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 20px; max-width: 520px; }
+.form label { display: block; font-weight: 600; margin-bottom: 14px; }
+.form small { display: block; font-weight: 400; }
+.form input[type=text], .form input[type=number], .form select {
+  width: 100%; padding: 9px 10px; margin-top: 4px; border: 1px solid var(--garis); border-radius: 8px; font: inherit;
+}
+.form input[type=range] { width: 100%; margin-top: 6px; }
+
+.dua-kolom { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 20px; align-items: start; }
+.dua-kolom:has(> .panel:first-child) { grid-template-columns: 1fr 1fr; }
+@media (max-width: 820px) { .dua-kolom, .dua-kolom:has(> .panel:first-child) { grid-template-columns: 1fr; } }
+
+.panel { background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; padding: 16px; }
+
+.siluet { width: 100%; height: auto; background: #eef3fb; border-radius: 10px; }
+.legenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--redup); margin: 8px 0 12px; }
+.legenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+
+.skor-kotak { text-align: center; margin: 10px 0 14px; }
+.skor { font-size: 3rem; font-weight: 800; color: var(--hijau); line-height: 1; }
+.kategori { font-weight: 700; }
+
+.sudut-tabel { margin-bottom: 12px; font-size: .92rem; }
+.saran { padding-left: 20px; }
+
+.galat { background: #fdecec; color: var(--bahaya); border: 1px solid #f5c2c2; border-radius: 8px; padding: 10px 14px 10px 30px; }
+.galat:empty { display: none; }
+ul.galat { margin: 10px 0; }
+
+.data { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.data div { background: var(--kartu); border: 1px solid var(--garis); border-radius: 10px; padding: 12px 14px; }
+.data dt { color: var(--redup); font-size: .85rem; }
+.data dd { margin: 0; font-weight: 700; font-size: 1.2rem; }
+</style></head><body>
+<header class="bar"><span class="merek">Seat<span>Fit</span></span><nav><small>Demo satu file (tanpa server)</small></nav></header>
+<main class="isi">
+<h1>Atur posisi duduk, lihat hasilnya langsung</h1>
+<div class="dua-kolom">
+<form class="form" id="f" onsubmit="return false">
+<label>Panjang tungkai (cm)<input type="number" name="tungkai" value="90" step="0.5"></label>
+<label>Panjang lengan (cm)<input type="number" name="lengan" value="60" step="0.5"></label>
+<label>Tinggi duduk (cm)<input type="number" name="duduk" value="90" step="0.5"></label>
+<label>Jenis kendaraan<select name="jenis"><option>Mobil</option><option>Truk</option><option>Bus</option></select></label>
+<label>Jarak jok ke pedal: <b><span data-n="pedal">80</span> cm</b><input type="range" name="pedal" min="30" max="130" step="0.5" value="80"></label>
+<label>Jarak bahu ke setir: <b><span data-n="setir">48</span> cm</b><input type="range" name="setir" min="20" max="90" step="0.5" value="48"></label>
+<label>Kemiringan sandaran: <b><span data-n="recline">22</span>&deg;</b><input type="range" name="recline" min="0" max="45" step="0.5" value="22"></label>
+<div class="aksi"><button class="tombol" type="button" id="ideal">Terapkan setelan ideal</button></div>
+</form>
+<section class="panel">
+<svg id="siluet" class="siluet" viewBox="-62 -135 182 190"></svg>
+<div class="legenda"><span><i style="background:#2e9e5b"></i> Ideal</span><span><i style="background:#e0902b"></i> Melenceng &le; 5&deg;</span><span><i style="background:#d64545"></i> Melenceng &gt; 5&deg;</span></div>
+<div class="skor-kotak"><div>Skor kesesuaian</div><div class="skor" id="skor">-</div><div class="kategori" id="kat"></div></div>
+<table class="sudut-tabel"><thead><tr><th>Sendi</th><th>Sudut</th><th>Rentang nyaman</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table>
+<ul class="saran" id="saran"></ul><ul class="galat" id="per"></ul>
+</section></div></main>
+<script>/*
+ * Siluet pengemudi (SVG tampak samping) dengan animasi perpindahan antar setelan.
+ * Koordinat pose datang dari server (PenghitungPosisi.hitungPose), satuan cm:
+ * pinggul = (0,0), x ke depan, y ke atas. Sumbu y dibalik saat digambar.
+ */
+(function (global) {
+  'use strict';
+
+  var NS = 'http://www.w3.org/2000/svg';
+  var TITIK = ['pinggul', 'bahu', 'kepala', 'lutut', 'pergelangan', 'siku', 'setir'];
+  var HIJAU = '#2e9e5b';
+  var ORANYE = '#e0902b';
+  var MERAH = '#d64545';
+
+  function buat(nama, atribut, induk) {
+    var e = document.createElementNS(NS, nama);
+    Object.keys(atribut || {}).forEach(function (k) { e.setAttribute(k, atribut[k]); });
+    if (induk) induk.appendChild(e);
+    return e;
+  }
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function salin(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function warnaSendi(s) {
+    var d = s.nilai < s.rentang[0] ? s.rentang[0] - s.nilai : s.nilai > s.rentang[1] ? s.nilai - s.rentang[1] : 0;
+    return d === 0 ? HIJAU : d <= 5 ? ORANYE : MERAH;
+  }
+
+  function Siluet(svg) {
+    this.svg = svg;
+    this.sekarang = null;
+    this.rafId = null;
+    this.sudut = null;
+    this.bangun();
+  }
+
+  Siluet.prototype.bangun = function () {
+    var svg = this.svg;
+    svg.textContent = '';
+    this.atap = buat('line', { stroke: '#9aa5b4', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, svg);
+    this.lantai = buat('line', { stroke: '#9aa5b4', 'stroke-width': 1.5 }, svg);
+    this.jok = buat('rect', { x: -16, y: 3, width: 40, height: 6, rx: 3, fill: '#8a94a3' }, svg);
+    this.sandaran = buat('line', { stroke: '#8a94a3', 'stroke-width': 6, 'stroke-linecap': 'round' }, svg);
+    this.setirGaris = buat('line', { stroke: '#4a5565', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, svg);
+    this.kaki = buat('line', { stroke: '#34404f', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg);
+    this.pedal = buat('line', { stroke: '#4a5565', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+
+    var tubuh = { stroke: '#34404f', 'stroke-width': 5.5, 'stroke-linecap': 'round' };
+    this.badan = buat('line', tubuh, svg);
+    this.paha = buat('line', tubuh, svg);
+    this.betis = buat('line', tubuh, svg);
+    this.lenganAtas = buat('line', tubuh, svg);
+    this.lenganBawah = buat('line', tubuh, svg);
+    this.leher = buat('line', { stroke: '#34404f', 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    this.kepala = buat('circle', { fill: '#f2c9a5', stroke: '#34404f', 'stroke-width': 1.5 }, svg);
+
+    this.sendi = {};
+    this.label = {};
+    var self = this;
+    ['pinggul', 'lutut', 'siku'].forEach(function (k) {
+      self.sendi[k] = buat('circle', { r: 3.4, fill: '#999', stroke: '#fff', 'stroke-width': 1 }, svg);
+      self.label[k] = buat('text', { 'font-size': 7, 'font-weight': 700, fill: '#222' }, svg);
+    });
+  };
+
+  Siluet.prototype.gambar = function (p) {
+    var t = p.titik;
+    var Y = function (v) { return -v; };
+    var garis = function (e, a, b) {
+      e.setAttribute('x1', a.x); e.setAttribute('y1', Y(a.y));
+      e.setAttribute('x2', b.x); e.setAttribute('y2', Y(b.y));
+    };
+
+    this.atap.setAttribute('x1', -62); this.atap.setAttribute('x2', 120);
+    this.atap.setAttribute('y1', Y(p.atap)); this.atap.setAttribute('y2', Y(p.atap));
+    this.lantai.setAttribute('x1', -62); this.lantai.setAttribute('x2', 120);
+    this.lantai.setAttribute('y1', Y(p.lantai)); this.lantai.setAttribute('y2', Y(p.lantai));
+
+    var r = p.recline * Math.PI / 180;
+    var arah = { x: -Math.sin(r), y: Math.cos(r) };
+    var belakang = { x: -Math.cos(r), y: -Math.sin(r) };
+    garis(this.sandaran,
+      { x: t.pinggul.x + belakang.x * 7 - arah.x * 4, y: t.pinggul.y + belakang.y * 7 - arah.y * 4 },
+      { x: t.bahu.x + arah.x * 14 + belakang.x * 7, y: t.bahu.y + arah.y * 14 + belakang.y * 7 });
+
+    var tilt = 70 * Math.PI / 180;
+    var sx = Math.cos(tilt) * 15, sy = Math.sin(tilt) * 15;
+    garis(this.setirGaris, { x: t.setir.x + sx, y: t.setir.y + sy }, { x: t.setir.x - sx, y: t.setir.y - sy });
+
+    var jari = { x: t.pergelangan.x + 12, y: t.pergelangan.y - 5 };
+    garis(this.kaki, t.pergelangan, jari);
+    garis(this.pedal, { x: jari.x - 2, y: jari.y - 6 }, { x: jari.x + 2, y: jari.y + 6 });
+
+    garis(this.badan, t.pinggul, t.bahu);
+    garis(this.paha, t.pinggul, t.lutut);
+    garis(this.betis, t.lutut, t.pergelangan);
+    garis(this.lenganAtas, t.bahu, t.siku);
+    garis(this.lenganBawah, t.siku, t.setir);
+    garis(this.leher, t.bahu, t.kepala);
+
+    this.kepala.setAttribute('cx', t.kepala.x);
+    this.kepala.setAttribute('cy', Y(t.kepala.y));
+    this.kepala.setAttribute('r', Math.max(t.kepala.r, 0.1));
+
+    var s = this;
+    ['pinggul', 'lutut', 'siku'].forEach(function (k) {
+      s.sendi[k].setAttribute('cx', t[k].x);
+      s.sendi[k].setAttribute('cy', Y(t[k].y));
+    });
+    this.label.pinggul.setAttribute('x', -58); this.label.pinggul.setAttribute('y', Y(t.pinggul.y) + 3);
+    this.label.lutut.setAttribute('x', t.lutut.x + 5); this.label.lutut.setAttribute('y', Y(t.lutut.y) - 5);
+    this.label.siku.setAttribute('x', t.siku.x + 5); this.label.siku.setAttribute('y', Y(t.siku.y) + 10);
+  };
+
+  Siluet.prototype.perbaruiSendi = function (sudut) {
+    var self = this;
+    ['pinggul', 'lutut', 'siku'].forEach(function (k) {
+      self.sendi[k].setAttribute('fill', warnaSendi(sudut[k]));
+      self.label[k].textContent = sudut[k].nilai + '\u00B0';
+      self.label[k].setAttribute('fill', warnaSendi(sudut[k]));
+    });
+  };
+
+  /** Titik awal animasi muncul: semua titik menyatu di pinggul. */
+  function pose0(target) {
+    var p = salin(target);
+    TITIK.forEach(function (k) {
+      p.titik[k].x = 0; p.titik[k].y = 0;
+      if (k === 'kepala') p.titik[k].r = 0;
+    });
+    return p;
+  }
+
+  /**
+   * Menampilkan pose target dengan animasi dari pose sebelumnya.
+   * @param {object} pose  hasil PenghitungPosisi.hitungPose
+   * @param {object} sudut hasil.sudut (untuk warna dan label sendi)
+   */
+  Siluet.prototype.tampilkan = function (pose, sudut, opsi) {
+    opsi = opsi || {};
+    var self = this;
+    this.perbaruiSendi(sudut);
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+
+    var dari = (!this.sekarang || opsi.dariAwal) ? pose0(pose) : salin(this.sekarang);
+    var target = salin(pose);
+    var mulai = null;
+    var durasi = opsi.dariAwal ? 900 : 450;
+
+    function langkah(waktu) {
+      if (mulai === null) mulai = waktu;
+      var t = Math.min((waktu - mulai) / durasi, 1);
+      var e = ease(t);
+      var p = { titik: {}, atap: lerp(dari.atap, target.atap, e), lantai: lerp(dari.lantai, target.lantai, e), recline: lerp(dari.recline, target.recline, e) };
+      TITIK.forEach(function (k) {
+        p.titik[k] = { x: lerp(dari.titik[k].x, target.titik[k].x, e), y: lerp(dari.titik[k].y, target.titik[k].y, e) };
+        if (k === 'kepala') p.titik[k].r = lerp(dari.titik[k].r, target.titik[k].r, e);
+      });
+      self.sekarang = p;
+      self.gambar(p);
+      if (t < 1) self.rafId = requestAnimationFrame(langkah);
+      else self.rafId = null;
+    }
+    this.rafId = requestAnimationFrame(langkah);
+  };
+
+  global.Siluet = Siluet;
+})(window);
+</script>
+<script>
+
+const __def = {};
+function __mod(nama, kode) { __def[nama] = kode; }
+const __cache = {};
+function __req(p) {
+  const n = p.split('/').pop().replace('.js','');
+  if (__cache[n]) return __cache[n].exports;
+  const m = { exports: {} }; __cache[n] = m;
+  __def[n](m, m.exports, __req);
+  return m.exports;
+}
+__mod("Tubuh", function(module, exports, require){
+'use strict';
+
+/**
+ * Model segmen tubuh pengemudi.
+ * Panjang tungkai (pinggul-pergelangan kaki, lurus) dan panjang lengan
+ * (bahu-pergelangan tangan, lurus) dibagi menjadi dua segmen memakai
+ * proporsi tetap (asumsi model, dijelaskan di laporan).
+ */
+const PROPORSI = {
+  paha: 0.52,
+  betis: 0.48,
+  lenganAtas: 0.55,
+  lenganBawah: 0.45,
+};
+
+class Tubuh {
+  /**
+   * @param {object} data
+   * @param {number} data.panjangTungkai  cm
+   * @param {number} data.panjangLengan   cm
+   * @param {number} data.tinggiDuduk     cm (jok sampai puncak kepala)
+   */
+  constructor({ panjangTungkai, panjangLengan, tinggiDuduk }) {
+    this.panjangTungkai = Number(panjangTungkai);
+    this.panjangLengan = Number(panjangLengan);
+    this.tinggiDuduk = Number(tinggiDuduk);
+  }
+
+  get paha() {
+    return this.panjangTungkai * PROPORSI.paha;
+  }
+
+  get betis() {
+    return this.panjangTungkai * PROPORSI.betis;
+  }
+
+  get lenganAtas() {
+    return this.panjangLengan * PROPORSI.lenganAtas;
+  }
+
+  get lenganBawah() {
+    return this.panjangLengan * PROPORSI.lenganBawah;
+  }
+}
+
+module.exports = { Tubuh, PROPORSI };
+
+});
+__mod("Kendaraan", function(module, exports, require){
+'use strict';
+
+/**
+ * Kelas induk kendaraan.
+ * Setiap jenis kendaraan punya geometri kabin dan batas sudut nyaman yang berbeda.
+ * Properti `batas` dan `jenis` di-override oleh kelas turunan (polymorphism).
+ */
+class Kendaraan {
+  /**
+   * @param {object} opsi
+   * @param {number} opsi.tinggiPedal  jarak vertikal titik pinggul ke pedal (cm)
+   * @param {number} opsi.tinggiKabin  jarak vertikal jok ke atap kabin (cm)
+   */
+  constructor({ tinggiPedal, tinggiKabin }) {
+    this.tinggiPedal = tinggiPedal;
+    this.tinggiKabin = tinggiKabin;
+  }
+
+  get jenis() {
+    return 'Kendaraan';
+  }
+
+  /** Rentang sudut nyaman [min, maks] dalam derajat. */
+  get batas() {
+    return {
+      lutut: [120, 135],
+      siku: [100, 120],
+      pinggul: [100, 120],
+      recline: [20, 25],
+    };
+  }
+
+  /** Ringkasan geometri untuk ditampilkan di halaman hasil. */
+  ringkasan() {
+    return {
+      jenis: this.jenis,
+      tinggiPedal: this.tinggiPedal,
+      tinggiKabin: this.tinggiKabin,
+      batas: this.batas,
+    };
+  }
+}
+
+/** Mobil penumpang: setir miring, posisi duduk rendah dan agak rebah. */
+class Mobil extends Kendaraan {
+  constructor() {
+    super({ tinggiPedal: 25, tinggiKabin: 100 });
+  }
+
+  get jenis() {
+    return 'Mobil';
+  }
+}
+
+/** Truk: duduk lebih tinggi, setir lebih tegak sehingga siku lebih menekuk. */
+class Truk extends Kendaraan {
+  constructor() {
+    super({ tinggiPedal: 35, tinggiKabin: 120 });
+  }
+
+  get jenis() {
+    return 'Truk';
+  }
+
+  get batas() {
+    return {
+      lutut: [115, 135],
+      siku: [95, 115],
+      pinggul: [100, 125],
+      recline: [15, 20],
+    };
+  }
+}
+
+/** Bus: setir hampir datar dan posisi duduk paling tegak. */
+class Bus extends Kendaraan {
+  constructor() {
+    super({ tinggiPedal: 40, tinggiKabin: 125 });
+  }
+
+  get jenis() {
+    return 'Bus';
+  }
+
+  get batas() {
+    return {
+      lutut: [110, 130],
+      siku: [90, 110],
+      pinggul: [100, 125],
+      recline: [10, 15],
+    };
+  }
+}
+
+const DAFTAR_JENIS = ['Mobil', 'Truk', 'Bus'];
+
+/** Pabrik sederhana: nama jenis -> objek kendaraan. */
+function buatKendaraan(jenis) {
+  switch (jenis) {
+    case 'Mobil':
+      return new Mobil();
+    case 'Truk':
+      return new Truk();
+    case 'Bus':
+      return new Bus();
+    default:
+      throw new Error(`Jenis kendaraan tidak dikenal: ${jenis}`);
+  }
+}
+
+module.exports = { Kendaraan, Mobil, Truk, Bus, buatKendaraan, DAFTAR_JENIS };
+
+});
+__mod("PenghitungPosisi", function(module, exports, require){
+'use strict';
+
+const RAD = Math.PI / 180;
+const DEG = 180 / Math.PI;
+
+const bulatkan = (x, n = 1) => Math.round(x * 10 ** n) / 10 ** n;
+const jepit = (x, min, maks) => Math.min(maks, Math.max(min, x));
+
+/**
+ * Hukum cosinus untuk segitiga dengan sisi a, b dan sisi di depan sudut c.
+ *   c^2 = a^2 + b^2 - 2ab cos(sudut)
+ * Mengembalikan jarak c bila sudut diketahui.
+ */
+function jarakDariSudut(a, b, sudutDeg) {
+  return Math.sqrt(a * a + b * b - 2 * a * b * Math.cos(sudutDeg * RAD));
+}
+
+/** Kebalikannya: sudut (derajat) bila ketiga sisi diketahui. */
+function sudutDariJarak(a, b, c) {
+  const cos = jepit((a * a + b * b - c * c) / (2 * a * b), -1, 1);
+  return Math.acos(cos) * DEG;
+}
+
+/**
+ * Sudut pinggul = sudut antara batang tubuh dan paha.
+ * Batang tubuh miring ke belakang sebesar `recline` dari garis tegak.
+ * Paha naik `elevasi` derajat dari garis datar, dihitung dari segitiga
+ * pinggul-lutut-pergelangan kaki dan selisih tinggi pinggul ke pedal.
+ */
+function sudutPinggul(paha, betis, jarakPedal, tinggiPedal, recline) {
+  const d = Math.max(jarakPedal, tinggiPedal, 1e-6);
+  const beta = Math.acos(jepit((paha * paha + d * d - betis * betis) / (2 * paha * d), -1, 1)) * DEG;
+  const alfa = Math.asin(jepit(tinggiPedal / d, -1, 1)) * DEG;
+  const elevasiPaha = beta - alfa;
+  return 90 + recline - elevasiPaha;
+}
+
+function statusSudut(nilai, [min, maks]) {
+  if (nilai < min) return 'TERLALU_MENEKUK';
+  if (nilai > maks) return 'TERLALU_LURUS';
+  return 'IDEAL';
+}
+
+/** Skor 0-100: 100 bila di dalam rentang, turun 4 poin per derajat penyimpangan. */
+function skorSudut(nilai, [min, maks]) {
+  const selisih = nilai < min ? min - nilai : nilai > maks ? nilai - maks : 0;
+  return Math.max(0, 100 - 4 * selisih);
+}
+
+/**
+ * Inti algoritma matematis SeatFit (CPMK-1).
+ * Menghitung setelan ideal dan mengevaluasi setelan aktual pengemudi.
+ */
+class PenghitungPosisi {
+  /**
+   * @param {import('./Tubuh').Tubuh} tubuh
+   * @param {import('./Kendaraan').Kendaraan} kendaraan
+   */
+  constructor(tubuh, kendaraan) {
+    this.tubuh = tubuh;
+    this.kendaraan = kendaraan;
+  }
+
+  /** Setelan ideal: sudut lutut dan siku diambil di tengah rentang nyaman. */
+  hitungIdeal() {
+    const { batas } = this.kendaraan;
+    const { paha, betis, lenganAtas, lenganBawah } = this.tubuh;
+
+    const lututIdeal = (batas.lutut[0] + batas.lutut[1]) / 2;
+    const sikuIdeal = (batas.siku[0] + batas.siku[1]) / 2;
+    const reclineIdeal = (batas.recline[0] + batas.recline[1]) / 2;
+
+    const jarakPedal = jarakDariSudut(paha, betis, lututIdeal);
+    const jarakSetir = jarakDariSudut(lenganAtas, lenganBawah, sikuIdeal);
+    const pinggulIdeal = sudutPinggul(paha, betis, jarakPedal, this.kendaraan.tinggiPedal, reclineIdeal);
+
+    return {
+      jarakPedal: bulatkan(jarakPedal),
+      jarakSetir: bulatkan(jarakSetir),
+      recline: reclineIdeal,
+      sudut: {
+        lutut: bulatkan(lututIdeal),
+        siku: bulatkan(sikuIdeal),
+        pinggul: bulatkan(pinggulIdeal),
+      },
+    };
+  }
+
+  /**
+   * Evaluasi setelan aktual.
+   * @param {object} aktual
+   * @param {number} aktual.jarakPedal  pinggul ke pedal (cm)
+   * @param {number} aktual.jarakSetir  bahu ke setir (cm)
+   * @param {number} aktual.recline     kemiringan sandaran dari tegak (derajat)
+   */
+  evaluasi({ jarakPedal, jarakSetir, recline }) {
+    const { batas, tinggiPedal, tinggiKabin } = this.kendaraan;
+    const { paha, betis, lenganAtas, lenganBawah, tinggiDuduk } = this.tubuh;
+    const ideal = this.hitungIdeal();
+
+    const peringatan = [];
+    if (jarakPedal > paha + betis) {
+      peringatan.push('Jarak jok ke pedal melebihi panjang tungkai: kaki tidak sampai ke pedal.');
+    }
+    if (jarakSetir > lenganAtas + lenganBawah) {
+      peringatan.push('Jarak bahu ke setir melebihi panjang lengan: tangan tidak sampai ke setir.');
+    }
+
+    const lutut = sudutDariJarak(paha, betis, jarakPedal);
+    const siku = sudutDariJarak(lenganAtas, lenganBawah, jarakSetir);
+    const pinggul = sudutPinggul(paha, betis, jarakPedal, tinggiPedal, recline);
+
+    const sudut = {
+      lutut: { nilai: bulatkan(lutut), rentang: batas.lutut, status: statusSudut(lutut, batas.lutut) },
+      siku: { nilai: bulatkan(siku), rentang: batas.siku, status: statusSudut(siku, batas.siku) },
+      pinggul: { nilai: bulatkan(pinggul), rentang: batas.pinggul, status: statusSudut(pinggul, batas.pinggul) },
+    };
+
+    const selisihPedal = bulatkan(jarakPedal - ideal.jarakPedal);
+    const selisihSetir = bulatkan(jarakSetir - ideal.jarakSetir);
+
+    const ruangKepala = bulatkan(tinggiKabin - tinggiDuduk);
+    const ruangKepalaCukup = ruangKepala >= 5;
+    if (!ruangKepalaCukup) {
+      peringatan.push(`Ruang kepala hanya ${ruangKepala} cm (minimal 5 cm).`);
+    }
+
+    const skor = bulatkan(
+      (skorSudut(lutut, batas.lutut) + skorSudut(siku, batas.siku) + skorSudut(pinggul, batas.pinggul)) / 3
+    );
+
+    return {
+      kendaraan: this.kendaraan.ringkasan(),
+      ideal,
+      aktual: { jarakPedal, jarakSetir, recline },
+      sudut,
+      selisih: { pedal: selisihPedal, setir: selisihSetir },
+      ruangKepala: { nilai: ruangKepala, cukup: ruangKepalaCukup },
+      skor,
+      kategori: PenghitungPosisi.kategori(skor),
+      saran: this.susunSaran({ sudut, selisihPedal, selisihSetir, recline, batas }),
+      peringatan,
+    };
+  }
+
+  /**
+   * Koordinat 2D (cm, tampak samping) titik-titik tubuh untuk animasi siluet.
+   * Titik pinggul = (0,0), sumbu x ke depan, sumbu y ke atas.
+   */
+  hitungPose({ jarakPedal, jarakSetir, recline }) {
+    const { tinggiPedal: h, tinggiKabin } = this.kendaraan;
+    const { paha: T, betis: S, lenganAtas: U, lenganBawah: F, tinggiDuduk } = this.tubuh;
+
+    // Jarak dijepit agar segitiga tetap valid saat input ekstrem.
+    const d = jepit(jarakPedal, Math.max(Math.abs(T - S), h) + 0.01, T + S - 0.01);
+    const beta = Math.acos(jepit((T * T + d * d - S * S) / (2 * T * d), -1, 1));
+    const alfa = Math.asin(jepit(h / d, -1, 1));
+    const elevasi = beta - alfa;
+    const lutut = { x: T * Math.cos(elevasi), y: T * Math.sin(elevasi) };
+    const pergelangan = { x: Math.sqrt(Math.max(d * d - h * h, 0)), y: -h };
+
+    const r = recline * RAD;
+    const panjangBadan = 0.6 * tinggiDuduk;
+    const bahu = { x: -panjangBadan * Math.sin(r), y: panjangBadan * Math.cos(r) };
+    const jariKepala = 0.1 * tinggiDuduk;
+    const kepala = {
+      x: bahu.x - (0.1 * tinggiDuduk + jariKepala) * Math.sin(r),
+      y: bahu.y + (0.1 * tinggiDuduk + jariKepala) * Math.cos(r),
+      r: jariKepala,
+    };
+
+    const s = jepit(jarakSetir, Math.abs(U - F) + 0.01, U + F - 0.01);
+    const gamma = -12 * RAD; // setir sedikit lebih rendah dari bahu
+    const delta = Math.acos(jepit((U * U + s * s - F * F) / (2 * U * s), -1, 1));
+    const setir = { x: bahu.x + s * Math.cos(gamma), y: bahu.y + s * Math.sin(gamma) };
+    const siku = {
+      x: bahu.x + U * Math.cos(gamma - delta),
+      y: bahu.y + U * Math.sin(gamma - delta),
+    };
+
+    return {
+      titik: { pinggul: { x: 0, y: 0 }, bahu, kepala, lutut, pergelangan, siku, setir },
+      atap: tinggiKabin,
+      lantai: -h - 6,
+      recline,
+    };
+  }
+
+  susunSaran({ sudut, selisihPedal, selisihSetir, recline, batas }) {
+    const saran = [];
+    const abs = Math.abs;
+
+    if (sudut.lutut.status !== 'IDEAL') {
+      const arah = selisihPedal > 0 ? 'majukan' : 'mundurkan';
+      saran.push(`${arah[0].toUpperCase() + arah.slice(1)} jok sekitar ${abs(selisihPedal)} cm agar sudut lutut masuk rentang ${batas.lutut[0]}-${batas.lutut[1]}°.`);
+    }
+    if (sudut.siku.status !== 'IDEAL') {
+      const arah = selisihSetir > 0 ? 'dekatkan setir atau tegakkan sandaran' : 'jauhkan setir atau rebahkan sandaran';
+      saran.push(`Jarak bahu ke setir berselisih ${abs(selisihSetir)} cm dari ideal: ${arah} agar sudut siku masuk rentang ${batas.siku[0]}-${batas.siku[1]}°.`);
+    }
+    if (sudut.pinggul.status !== 'IDEAL') {
+      const arah = sudut.pinggul.status === 'TERLALU_MENEKUK' ? 'rebahkan sandaran sedikit' : 'tegakkan sandaran sedikit';
+      saran.push(`Sudut pinggul ${sudut.pinggul.nilai}° di luar rentang ${batas.pinggul[0]}-${batas.pinggul[1]}°: ${arah} (sekarang ${recline}° dari tegak).`);
+    }
+    if (saran.length === 0) {
+      saran.push('Semua sudut sendi sudah berada di rentang nyaman. Pertahankan setelan ini.');
+    } else if (selisihPedal * selisihSetir < 0) {
+      saran.push('Arah koreksi jok dan setir berlawanan, jadi atur setir teleskopik atau sandaran, bukan hanya jok.');
+    }
+    return saran;
+  }
+
+  static kategori(skor) {
+    if (skor >= 90) return 'Sangat sesuai';
+    if (skor >= 70) return 'Cukup sesuai';
+    if (skor >= 50) return 'Perlu penyesuaian';
+    return 'Tidak sesuai';
+  }
+}
+
+module.exports = { PenghitungPosisi, jarakDariSudut, sudutDariJarak, sudutPinggul, statusSudut, skorSudut };
+
+});
+const { Tubuh } = __req('Tubuh');
+const { buatKendaraan } = __req('Kendaraan');
+const { PenghitungPosisi } = __req('PenghitungPosisi');
+
+const f = document.getElementById('f');
+const S = new Siluet(document.getElementById('siluet'));
+const ST = { IDEAL:'Ideal', TERLALU_MENEKUK:'Terlalu menekuk', TERLALU_LURUS:'Terlalu lurus' };
+let ideal = null, pertama = true;
+const v = (n) => Number(f[n].value);
+function isi(id, arr){ const u=document.getElementById(id); u.textContent=''; arr.forEach(t=>{const li=document.createElement('li'); li.textContent=t; u.appendChild(li);}); }
+function hitung(){
+  ['pedal','setir','recline'].forEach(n=>f.querySelector('[data-n='+n+']').textContent=f[n].value);
+  const h = new PenghitungPosisi(new Tubuh({panjangTungkai:v('tungkai'),panjangLengan:v('lengan'),tinggiDuduk:v('duduk')}), buatKendaraan(f.jenis.value));
+  ideal = h.hitungIdeal();
+  const a = {jarakPedal:v('pedal'),jarakSetir:v('setir'),recline:v('recline')};
+  const r = h.evaluasi(a), pose = h.hitungPose(a);
+  S.tampilkan(pose, r.sudut, {dariAwal: pertama}); pertama = false;
+  document.getElementById('skor').textContent = r.skor;
+  document.getElementById('kat').textContent = r.kategori;
+  const tb = document.getElementById('tb'); tb.textContent='';
+  ['lutut','siku','pinggul'].forEach(k=>{const s=r.sudut[k]; const tr=document.createElement('tr');
+    [k[0].toUpperCase()+k.slice(1), s.nilai+'\u00B0', s.rentang.join('-')+'\u00B0', ST[s.status]].forEach(t=>{const td=document.createElement('td'); td.textContent=t; tr.appendChild(td);}); tb.appendChild(tr);});
+  isi('saran', r.saran); isi('per', r.peringatan);
+}
+f.addEventListener('input', hitung);
+document.getElementById('ideal').onclick = () => { f.pedal.value=ideal.jarakPedal; f.setir.value=ideal.jarakSetir; f.recline.value=ideal.recline; hitung(); };
+hitung();
+</script></body></html>
