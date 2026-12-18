@@ -1,0 +1,66 @@
+<div class="judul-baris">
+  <h1>Hasil evaluasi</h1>
+  <div>
+    <a class="tombol sekunder" href="/hasil/<%= catatan.id %>/ekspor">Unduh JSON</a>
+    <a class="tombol sekunder" href="/pengemudi/<%= catatan.pengemudi.id %>/ukur">Ukur lagi</a>
+  </div>
+</div>
+
+<p class="meta"><%= catatan.pengemudi.nama %> &middot; <%= catatan.jenisKendaraan %> &middot; <%= tanggal(catatan.createdAt) %></p>
+
+<div class="dua-kolom">
+  <section class="panel">
+    <%- include('../partials/siluet') %>
+  </section>
+
+  <section class="panel">
+    <div class="skor-kotak">
+      <div>Skor kesesuaian</div>
+      <div class="skor"><%= hasil.skor %></div>
+      <div class="kategori"><%= hasil.kategori %></div>
+    </div>
+
+    <table class="sudut-tabel">
+      <thead><tr><th>Sendi</th><th>Sudut</th><th>Rentang nyaman</th><th>Status</th></tr></thead>
+      <tbody>
+        <% ['lutut','siku','pinggul'].forEach(k => { const s = hasil.sudut[k]; %>
+          <tr>
+            <td><%= k[0].toUpperCase() + k.slice(1) %></td>
+            <td><%= s.nilai %>&deg;</td>
+            <td><%= s.rentang[0] %>-<%= s.rentang[1] %>&deg;</td>
+            <td><%= s.status === 'IDEAL' ? 'Ideal' : s.status === 'TERLALU_MENEKUK' ? 'Terlalu menekuk' : 'Terlalu lurus' %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <h3>Setelan ideal untuk <%= catatan.pengemudi.nama %></h3>
+    <p>Jarak jok ke pedal <b><%= hasil.ideal.jarakPedal %> cm</b> (aktual <%= hasil.aktual.jarakPedal %> cm, selisih <%= hasil.selisih.pedal %> cm).
+       Jarak bahu ke setir <b><%= hasil.ideal.jarakSetir %> cm</b> (aktual <%= hasil.aktual.jarakSetir %> cm, selisih <%= hasil.selisih.setir %> cm).
+       Ruang kepala <%= hasil.ruangKepala.nilai %> cm (<%= hasil.ruangKepala.cukup ? 'cukup' : 'kurang' %>).</p>
+
+    <h3>Saran penyesuaian</h3>
+    <ul class="saran"><% hasil.saran.forEach(s => { %><li><%= s %></li><% }) %></ul>
+
+    <% if (hasil.peringatan.length) { %>
+      <ul class="galat"><% hasil.peringatan.forEach(p => { %><li><%= p %></li><% }) %></ul>
+    <% } %>
+
+    <h3>Penjelasan <small>(<%= catatan.sumberPenjelasan %>)</small></h3>
+    <p><%= catatan.penjelasan %></p>
+  </section>
+</div>
+
+<form method="post" action="/hasil/<%= catatan.id %>/hapus" onsubmit="return confirm('Hapus catatan ini?')">
+  <button class="link bahaya" type="submit">Hapus catatan ini</button>
+</form>
+
+<script src="/js/siluet.js"></script>
+<script>
+  (function () {
+    var pose = <%- JSON.stringify(pose) %>;
+    var sudut = <%- JSON.stringify(hasil.sudut) %>;
+    var s = new Siluet(document.getElementById('siluet'));
+    s.tampilkan(pose, sudut, { dariAwal: true });
+  })();
+</script>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | SeatFit</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="merek" href="/">Seat<span>Fit</span></a>
+    <nav>
+      <a href="/">Beranda</a>
+      <a href="/pengemudi">Pengemudi</a>
+      <a href="/riwayat">Riwayat</a>
+      <a href="/tentang">About Us</a>
+    </nav>
+  </header>
+
+  <main class="isi">
+    <%- body %>
+  </main>
+
+  <footer class="kaki">SeatFit - Setelan posisi duduk pengemudi berdasarkan jangkauan pedal dan setir serta sudut lutut, siku, dan pinggul</footer>
+
+  <%- script %>
+</body>
+</html>

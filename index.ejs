@@ -1,0 +1,36 @@
+<section class="hero">
+  <h1>Atur posisi duduk yang pas, lihat hasilnya langsung.</h1>
+  <p>Masukkan ukuran tubuh pengemudi dan setelan jok. SeatFit menghitung sudut lutut, siku, dan pinggul dengan trigonometri, lalu menampilkan siluet pengemudi yang bergerak mengikuti setelanmu.</p>
+  <div class="aksi">
+    <a class="tombol" href="/pengemudi/baru">Tambah pengemudi</a>
+    <a class="tombol sekunder" href="/pengemudi">Lihat data pengemudi</a>
+  </div>
+</section>
+
+<section class="kartu-grid">
+  <div class="kartu"><div class="angka"><%= jumlahPengemudi %></div><div>Pengemudi terdaftar</div></div>
+  <div class="kartu"><div class="angka"><%= jumlahPengukuran %></div><div>Pengukuran tersimpan</div></div>
+</section>
+
+<section>
+  <h2>Pengukuran terbaru</h2>
+  <% if (terbaru.length === 0) { %>
+    <p class="kosong">Belum ada pengukuran. Tambahkan pengemudi, lalu pilih "Ukur setelan".</p>
+  <% } else { %>
+    <table>
+      <thead><tr><th>Waktu</th><th>Pengemudi</th><th>Kendaraan</th><th>Skor</th><th>Kategori</th><th></th></tr></thead>
+      <tbody>
+        <% terbaru.forEach(p => { %>
+          <tr>
+            <td><%= tanggal(p.createdAt) %></td>
+            <td><%= p.pengemudi.nama %></td>
+            <td><%= p.jenisKendaraan %></td>
+            <td><%= p.skor %></td>
+            <td><%= p.kategori %></td>
+            <td><a href="/hasil/<%= p.id %>">Detail</a></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</section>

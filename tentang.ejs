@@ -1,0 +1,18 @@
+<h1>About Us</h1>
+<p>SeatFit dikembangkan sebagai proyek besar mata kuliah Logika Pemrograman, Program Studi Teknik Industri, Fakultas Teknik, Universitas Pembangunan Nasional "Veteran" Jakarta.</p>
+
+<h2>Tim Pengembang</h2>
+<section class="kartu-grid">
+  <% tim.forEach(a => { %>
+    <div class="kartu">
+      <div class="angka" aria-hidden="true"><%= a.nama.split(' ').map(k => k[0]).slice(0, 2).join('') %></div>
+      <strong><%= a.nama %></strong>
+      <div>NIM <%= a.nim %></div>
+      <small>Teknik Industri, UPN "Veteran" Jakarta</small>
+    </div>
+  <% }) %>
+</section>
+
+<h2>Tentang Aplikasi</h2>
+<p>SeatFit menghitung setelan jok yang ideal dari ukuran tubuh pengemudi dengan hukum cosinus, mengevaluasi sudut lutut, siku, dan pinggul pada setelan aktual, lalu menampilkannya sebagai siluet animasi.</p>
+<p><small>Teknologi: Node.js, Express, EJS, Sequelize (SQLite).</small></p>
